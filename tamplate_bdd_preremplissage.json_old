@@ -1,0 +1,27 @@
+{
+	"PREREMP" : {
+		"Identification" : {
+			"table" : "identification",
+			"type" : "list",
+			"Formulaire" : {
+				"table" : "formulaire",
+				"type" : "list",
+				"identifiantParent" : "id_identification",
+				"ElementFiscal" : {
+					"table" : "element_fiscal",
+					"type" : "list",
+					"identifiantParent" : "id_formulaire"
+                }
+            }
+        }
+    }
+,
+    "DataToExcludepreremp" : [
+		"id_formulaire",
+		"date_debut_period",
+		"date_fin_period",
+		"date_maj",
+		"date_creation_source",
+		"horodatage"
+	]
+}

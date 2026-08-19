@@ -1,0 +1,291 @@
+{
+	"LIQ_BDD" : {
+		"bilan" : {
+			"typeComparaison" : "informatif"
+		},
+		"mail" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_interne" : {
+
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+
+	"LIQ_MAIL" : {
+		"bilan" : {
+			"typeComparaison" : "informatif"
+		},
+		"mail" : {
+			"typeComparaison" : "reference"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "informatif"	
+		}
+	},
+	"LIQ_BILAN" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		},
+		"mail" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "informatif"	
+		}
+	},
+	"PR_BDD" : {
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"PR_BILAN" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		}
+	},
+	"PR_BDD_BILAN" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"LIQ_FLUX_ENSU" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		},
+		"mail" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "reference"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"LIQ_BDD_MAIL" : {
+		"bilan" : {
+			"typeComparaison" : "informatif"
+		},
+		"mail" : {
+			"typeComparaison" : "reference"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"LIQ_BDD_BILAN" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		},
+		"mail" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"LIQ_BDD_MAIL_BILAN" : {
+		"bilan" : {
+			"typeComparaison" : "reference"
+		},
+		"Etat_Reversement" : {
+			"typeComparaison" : "reference"
+		},
+		"mail" : {
+			"typeComparaison" : "reference"
+		},
+		"log_OS_interne" : {
+			"typeComparaison" : "informatif"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"log_ensu_JDD" : {
+			"typeComparaison" : "informatif"	
+		},
+		"flux_ensu" : {
+			"typeComparaison" : "informatif"
+		},
+		"dump_bdd" : {
+			"typeComparaison" : "reference"	
+		}
+	},
+	"API_PE" : {
+		"log_API" : {
+			"typeComparaison" : "reference"
+		},
+		"log_OS_JDD" :{
+			"typeComparaison": "informatif" 
+		},
+		"log_OS_interne" : {
+			"detailFic" : [
+				{
+					"regexIdentification" : "^log_entreprise.*",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^log_requete.*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_entete_http.*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_reponse.*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_relation_(?!retenue_).+$",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^log_seed.*",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^log_api_recherche.*",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^log_requete.*",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^log_api_lieu_etab.*",
+					"typeComparaison" : "informatif"
+				}
+			]
+		}
+	},
+	"MAN_PE" : {
+		"log_OS_JDD" :{
+			"typeComparaison": "informatif" 
+		},
+		"log_OS_interne" : {
+			"detailFic" : [			
+				{
+					"regexIdentification" : "^log_entete.*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_reponse.*",
+					"typeComparaison" : "reference"
+				}
+			]
+		}
+	},
+	"API_RMDPE" : {
+		"log_API" : {
+			"typeComparaison": "reference"
+		},
+		"log_OS_JDD" : {
+			"typeComparaison" : "reference"
+		},
+		"log_OS_interne" : {
+			"detailFic" : [		
+				{
+					"regexIdentification" : "^log_entete.*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_requete_api[0-9].*",
+					"typeComparaison" : "reference"
+				},
+				{
+					"regexIdentification" : "^log_reponse_api[0-9].*",
+					"typeComparaison" : "reference"
+				}
+				,
+				{
+					"regexIdentification" : "^log_reponse_apipre.*",
+					"typeComparaison" : "informatif"
+				}
+				,
+				{
+					"regexIdentification" : "^log_requete_apipre.*",
+					"typeComparaison" : "informatif"
+				},
+				{
+					"regexIdentification" : "^EPRO_OS004.*",
+					"typeComparaison" : "informatif"
+				}
+
+			]
+	
+		}
+	}
+}

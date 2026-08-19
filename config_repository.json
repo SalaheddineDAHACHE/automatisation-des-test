@@ -1,0 +1,29 @@
+{
+  "serveur_ftp" : {
+  "jdd_xml_epro" : "/var/log/moa_moliere/datamoa/bouchon_epro/output_bouchons",
+  "jdd_xml_ensudad" : "/home/mlr/testdir/ensudad"
+  },
+  "serveur_test" : {
+  "jdd_xml_epro" : "/tmp/var/log/moa_moliere/datamoa/testupload/bouchon_epro/output_bouchons",
+  "jdd_xml_ensudad" : "/tmp/var/log/moa_moliere/datamoa/ensudad"
+  },
+  "serveur_execution" : {
+      "log_OS" : "/app/mlr-batch-liquidation/logs/OS",
+      "bilan" : "/app/mlr-batch-liquidation/bilans",
+      "envoi_ensu" : "/app/mlr-batch-liquidation/ensudad",
+      "reception_ensu" : "/app/mlr-batch-liquidation/reception",
+      "archive_log_OS" : "/app/mlr-batch-liquidation/backup/logs/OS",
+      "archive_bilan" : "/app/mlr-batch-liquidation/backup/logs/bilans",
+      "archive_envoi_ensu" : "/app/mlr-batch-liquidation/backup/ensudad"
+  },
+  "serveur_execution_reversement" : {
+      "bilan" : "/app/mlr-batch-reversement/bilans/cu4",
+      "bilan_cu5" : "/app/mlr-batch-reversement/bilans/CU05",
+      "log_OS" : "/app/mlr-batch-reversement/logs/cu4",
+      "log_OS_24" : "/app/mlr-batch-reversement/logs/OS/cu4",
+      "archive_bilan" : "/app/mlr-batch-reversement/backup/logs/bilans",
+      "Etat_Reversement" : "/app/mlr-batch-reversement/Etat_Reversement",
+      "archive_log_OS" : "/app/mlr-batch-reversement/backup/logs/OS"
+  }
+
+}

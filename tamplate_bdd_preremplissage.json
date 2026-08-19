@@ -1,0 +1,62 @@
+{
+	"PR_TOUT" : {
+		"Identification" : {
+			"table" : "identification",
+			"type" : "list",
+		"Formulaire" : {
+			"table" : "formulaire",
+			"type" : "list",
+			"identifiantParent" : "id_identification",
+			"Element_fiscal" : {
+				"table" : "element_fiscal",
+				"type" : "list",
+				"identifiantParent" : "id_formulaire"
+				}
+			}
+		}
+	},
+	"PR_ELFISC" : {
+		"Identification" : {
+			"table" : "identification",
+			"type" : "list",
+			"estASupprimer" : true,
+			"Formulaire" : {
+				"table" : "formulaire",
+				"type" : "list",
+				"identifiantParent" : "id_identification",
+				"estASupprimer" : true,
+				"Element_fiscal" : {
+					"table" : "element_fiscal",
+					"type" : "list",
+					"identifiantParent" : "id_formulaire"
+				}
+			}
+		}
+	},
+	"PR_FORM_IDENTIF" : {
+		"Identification" : {
+			"table" : "identification",
+			"type" : "list",
+			"Formulaire" : {
+				"table" : "formulaire",
+				"type" : "list",
+				"identifiantParent" : "id_identification",
+				"Element_fiscal" : {
+					"table" : "element_fiscal",
+					"type" : "list",
+					"identifiantParent" : "id_formulaire",
+					"estASupprimer" : true
+				}
+			}
+		}
+	},
+
+	"DataToExcludepreremp" : [
+		"date_creation_source",
+		"id_identification",
+		"date_maj",
+		"id_formulaire",
+		"id_depot_futur",
+		"id_element_fiscal"
+	]
+}

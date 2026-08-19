@@ -1,0 +1,420 @@
+{
+	"LIQ_TOUT" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"PerdDeclarantRedevable" : {
+						"table" : "perd_declarant_redevable",
+						"type" : "dic",
+						"identifiantParent" : "id_perd_declarant_redevable"
+					},
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"EtatDepotAnterieur" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_anterieur",
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"EtatDepotInvalide" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_invalide",
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot",
+							"localisation" : {
+								"table" : "localisation",
+								"type" : "dic",
+								"identifiantParent" : "id_localisation"
+							}
+						}
+					}
+				},
+				"TraitementBatch" : {
+					"table" : "traitement_batch",
+					"type" : "dic",
+					"identifiantParent" : "id_traitement_batch"
+				},
+				"Statut" : {
+					"table" : "statut",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif"
+				}
+			}
+		},
+		"DepotFutur" : {
+			"table" : "depot_futur",
+			"type" : "list"
+		},
+		"EnvoiEnsu" : {
+			"table" : "envoi_ensu",
+			"type" : "list"
+		}
+	},
+	"LIQ_DEPOT" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"estASupprimer" : true,
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"estASupprimer" : true,
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"estASupprimer" : true,
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot"
+						}
+					}
+				}
+			}
+		},
+		"DepotFutur" : {
+			"table" : "depot_futur",
+			"type" : "list"
+		}
+	},
+	
+	"LIQ_CALCUL" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot"
+					}
+				}
+			}
+		}
+	},
+	"LIQ_DEPOT_LOC" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"estASupprimer" : true,
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"estASupprimer" : true,
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"estASupprimer" : true,
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot",
+							"localisation" : {
+								"table" : "localisation",
+								"type" : "dic",
+								"identifiantParent" : "id_localisation"
+							}
+						}
+					}
+				}
+			}
+		},
+		"DepotFutur" : {
+			"table" : "depot_futur",
+			"type" : "list"
+		}
+	},
+	"LIQ_PERDDEC" : {
+		"PerdDeclarantRedevable" : {
+			"table" : "perd_declarant_redevable",
+			"type" : "dic"
+		}
+	},
+	"LIQ_DEPOT_PERD" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"estASupprimer" : true,
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"estASupprimer" : true,
+					"PerdDeclarantRedevable" : {
+						"table" : "perd_declarant_redevable",
+						"type" : "dic",
+						"identifiantParent" : "id_perd_declarant_redevable"
+					},
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"estASupprimer" : true,
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot"
+						}
+					}
+				}
+			}
+		},
+		"DepotFutur" : {
+			"table" : "depot_futur",
+			"type" : "list"
+		}
+	},
+	"LIQ_CALCUL_PERD" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"PerdDeclarantRedevable" : {
+						"table" : "perd_declarant_redevable",
+						"type" : "dic",
+						"identifiantParent" : "id_perd_declarant_redevable"
+					},
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot"
+					}
+				}
+			}
+		}
+	},
+	"LIQ_CALCUL_PERD_STAT_LOC" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"PerdDeclarantRedevable" : {
+						"table" : "perd_declarant_redevable",
+						"type" : "dic",
+						"identifiantParent" : "id_perd_declarant_redevable"
+					},
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"EtatDepotAnterieur" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_anterieur",
+							"estASupprimer" : true,
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"estASupprimer" : true,
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"EtatDepotInvalide" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_invalide",
+							"estASupprimer" : true,
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"estASupprimer" : true,
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot",
+							"estASupprimer" : true,
+							"localisation" : {
+								"table" : "localisation",
+								"type" : "dic",
+								"identifiantParent" : "id_localisation"
+							}
+						}
+					}
+				},
+				"Statut" : {
+					"table" : "statut",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif"
+				}
+			}
+		}
+	},
+	"LIQ_STATUT" : {
+		"Statut" : {
+					"table" : "statut",
+					"type" : "list"
+		}
+	},
+	"LIQ_IDPRO" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"Statut" : {
+					"table" : "statut",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif"
+				}
+			}
+		}
+	},
+	"LIQ_IDPRO_DataToExclude" :[
+					"annee_perd_el",
+					"mois_perd_el",
+					"siren",
+        			"nb_total_ppe",
+                    "nb_total_ppe_ant",
+                    "total_a_payer",
+                    "total_a_payer_tva",
+                    "total_acc_metro_pay",
+                    "total_acc_metro_trop_verse",
+                    "total_acc_outre_mer_pay",
+                    "total_ant_a_payer_tva",
+                    "total_ant_acc_metro_pay",
+                    "total_ant_acc_metro_trop_verse",
+                    "total_ant_acc_outre_mer_pay",
+                    "total_ant_acc_outre_mer_trop_verse",
+                    "total_ant_cpssp_pay",
+                    "total_ant_cpssp_trop_verse",
+                    "total_ant_pay",
+                    "total_ant_trop_verse",
+                    "total_ant_tvai",
+                    "total_ant_tvap_cont",
+                    "total_ant_tvap_corse",
+                    "total_cpssp_pay",
+                    "total_def_a_payer",
+                    "total_def_acc_metro_pay",
+                    "total_def_acc_metro_trop_verse",
+                    "total_def_acc_outre_mer_pay",
+                    "total_def_acc_outre_mer_trop_verse",
+                    "total_def_cpssp_pay",
+                    "total_def_cpssp_trop_verse",
+                    "total_def_trop_verse",
+                    "total_def_tva",
+                    "total_def_tva_cont",
+                    "total_def_tva_corse",
+                    "total_def_tvai",
+                    "total_tvai_pay",
+                    "total_tvap_cont_pay",
+                    "total_tvap_corse_pay"
+	],
+
+	"LIQ_ENSU" : {
+		"Statut" : {
+			"table" : "statut",
+			"type" : "list"
+		},
+		"EnvoiEnsu" : {
+			"table" : "envoi_ensu",
+			"type" : "list"
+		}
+	},
+	"DataToExclude" : [
+		"date_creation",
+		"horodatage",
+		"id_depot",
+		"id_depot_futur",
+		"id_envoi_ensu",
+		"id_etat_depot",
+		"id_etat_depot_anterieur",
+		"id_etat_depot_invalide",
+		"id_etat_liquidatif",
+		"id_ligne_etat_liquidatif",
+		"id_localisation",
+		"id_perd_declarant_redevable",
+		"id_redevable",
+		"date_enregistrement_epro",
+		"id_statut",
+		"date_traitement_invalidation",
+		"date_traitement_liq",
+		"nom_flux",
+		"date_systeme",
+		"id_traitement_batch"
+	]
+}

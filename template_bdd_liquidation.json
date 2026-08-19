@@ -1,0 +1,103 @@
+{
+	"Template" : {
+		"Redevable" : {
+			"table" : "redevable",
+			"type" : "list",
+			"EtatLiquidatif" : {
+				"table" : "etat_liquidatif",
+				"type" : "list",
+				"identifiantParent" : "id_redevable",
+				"LigneEtatLiquidatif" : {
+					"table" : "ligne_etat_liquidatif",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif",
+					"PerdDeclarantRedevable" : {
+						"table" : "perd_declarant_redevable",
+						"type" : "dic",
+						"identifiantParent" : "id_perd_declarant_redevable"
+					},
+					"EtatDepot" : {
+						"table" : "etat_depot",
+						"type" : "dic",
+						"identifiantParent" : "id_etat_depot",
+						"EtatDepotAnterieur" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_anterieur",
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"EtatDepotInvalide" : {
+							"table" : "etat_depot",
+							"type" : "dic",
+							"identifiantParent" : "id_etat_depot_invalide",
+							"Depot" : {
+								"table" : "depot",
+								"type" : "dic",
+								"identifiantParent" : "id_depot",
+								"localisation" : {
+									"table" : "localisation",
+									"type" : "dic",
+									"identifiantParent" : "id_localisation"
+								}
+							}
+						},
+						"Depot" : {
+							"table" : "depot",
+							"type" : "dic",
+							"identifiantParent" : "id_depot",
+							"localisation" : {
+								"table" : "localisation",
+								"type" : "dic",
+								"identifiantParent" : "id_localisation"
+							}
+						}
+					}
+				},
+				"TraitementBatch" : {
+					"table" : "traitement_batch",
+					"type" : "dic",
+					"identifiantParent" : "id_traitement_batch"
+				},
+				"Statut" : {
+					"table" : "statut",
+					"type" : "list",
+					"identifiantParent" : "id_etat_liquidatif"
+				}
+			}
+		},
+		"DepotFutur" : {
+			"table" : "depot_futur",
+			"type" : "list"
+		},
+		"EnvoiEnsu" : {
+			"table" : "envoi_ensu",
+			"type" : "list"
+		}
+	},
+	"DataToExclude" : [
+		"date_creation",
+		"horodatage",
+		"id_depot",
+		"id_depot_futur",
+		"id_envoi_ensu",
+		"id_etat_depot",
+		"id_etat_depot_anterieur",
+		"id_etat_depot_invalide",
+		"id_etat_liquidatif",
+		"id_ligne_etat_liquidatif",
+		"id_localisation",
+		"id_perd_declarant_redevable",
+		"id_redevable",
+		"id_statut",
+		"id_traitement_batch"
+	]
+}

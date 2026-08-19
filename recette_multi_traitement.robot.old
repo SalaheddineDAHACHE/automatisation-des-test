@@ -1,0 +1,277 @@
+*** Settings ***
+Documentation     Example Tests for MOLIERE Project.
+Library           OperatingSystem
+Library           PostgreSQLDB.py
+Library           DatabaseLibrary
+Library           RequestsLibrary
+Library           DateTime
+Library           Collections
+Library           RequestsLibrary
+Library           OperatingSystem
+Library           Process
+Library           String
+Library           squash_tf.TFParamService
+Library           SSHLibrary
+Resource          resource_gen_moliere_v2.robot
+Variables         config_reseau.json
+Variables         config_service.json
+Variables         config_repository.json
+
+
+*** Variables ***
+${TEST_PROJECT}         %{TEST_PROJECT}    # Utiliser cette ligne pour une exécution depuis Squash TM
+${REPF}                 ${TEST_PROJECT}/target/data
+#${REPF}                 ${TEST_PROJECT}/target/execution
+${MESSAGLOG}        Nous avons effectué le test avec succès
+${env}    MOA
+
+
+*** Test Cases ***
+Test Multi Batch
+    [documentation]
+    ...  = Tester le lancement de 1 à n batch ${nom_batch} =
+    ...  _vider la base EPRO si parametre ${reinit_base_epro} valorisé_
+    ...  _vider la base LIQUIDATION si parametre ${reinit_base_liq} valorisé_
+    ...  _vider la base REVERSEMENT si parametre ${reinit_base_rev} valorisé_
+    ...  _changer la date système si parametre ${date_systeme} valorisé_
+    ...  _charger la base EPRO avec des dépôts si parametre ${epro_os01} valorisé_ 
+    ...  _invalider dans la base EPRO des dépôts si parametre ${epro_os33} valorisé_ 
+    ...  _lancer de batch ${nom_batch} sans parametres_
+    ...  _récupérer les données produites y compris les données de BDD si parametre ${dump_bdd} valorisé_
+    ...  _si le batch échoue le test a échoué_
+
+    [tags]  ${env} ${reference} ${jdd}
+    
+    #Récupérer les paramètres Squash
+    ${reference}=    Get Param    TC_REFERENCE
+    ${jdd}=    Get Param    DSNAME
+    ${nom_batch}    Get Param    DS_nom_batch
+    ${champs_additionnel}    Get Param    DS_champs_additionnel    ${EMPTY}   #à corriger dans squash !!
+    ${niveau_log}    Get Param    DS_niveau_log    DEBUG
+    ${mode_bouchon}    Get Param    DS_mode_bouchon    false
+    ${destinataires_mail_copie}    Get Param    DS_destinataires_mail_copie    ${EMPTY}
+    ${date_systeme}    Get Param    DS_date_systeme    ${EMPTY}
+    ${date_recherche_epro}    Get Param    DS_date_recherche_epro    2024-01-01 04:00:00
+    ${reinit_base_epro}    Get Param    DS_reinit_base_epro    0
+    ${reinit_base_liq}    Get Param    DS_reinit_base_liq    0
+    ${reinit_base_rev}    Get Param    DS_reinit_base_rev    0
+    ${should_contain}  Get Param    DS_should_contain    SUCCES DU LANCEMENT DU BATCH.
+    ${epro_os01}    Get Param    DS_epro_os01    ${EMPTY}
+    ${epro_os33}    Get Param    DS_epro_os33    ${EMPTY}
+    ${dump_bdd}    Get Param    DS_dump_bdd    ${EMPTY}    
+
+    #Paramètres du script
+    ${lower_nom_batch}    Convert To Lower Case    ${nom_batch}
+    ${list_lower_nom_batch}    Split String    ${lower_nom_batch}    ,
+    ${list_nom_batch}    Split String    ${nom_batch}    ,
+    ${list_date_systeme}    Split String    ${date_systeme}    ,
+    ${list_date_recherche_epro}    Split String    ${date_recherche_epro}    ,
+    ${list_reinit_base_epro}    Split String    ${reinit_base_epro}    ,
+    ${list_reinit_base_liq}    Split String    ${reinit_base_liq}    ,
+    ${list_reinit_base_rev}    Split String    ${reinit_base_rev}    ,
+    ${list_epro_os01}    Split String    ${epro_os01}    ,
+    ${list_epro_os33}    Split String    ${epro_os33}    ,
+    ${list_dump_bdd}    Split String    ${dump_bdd}    , 
+    ${iteration_batch}    Set Variable    1  
+
+    #Récupérer timestamp début script
+    ${start_script_time}    Get Current Date    UTC    exclude_millis=yes    
+
+    #Test présence variables resources
+    Log    ${MOA}
+    Log    ${EPRO}
+    Log    ${serveur_ftp}    
+    Log    ${reference}
+    Log    ${jdd}
+
+    #Boucle sur chacun des traitements à exécuter
+    #--------------------------------------------
+    #
+    FOR    ${lowerNomBatch}    ${nomBatch}    ${dateSysteme}    ${dateRechercheEpro}
+    ...    ${reinitBaseEpro}    ${reinitBaseLiq}    ${reinitBaseRev}    ${eproOs01}    ${eproOs33}    ${dumpBdd}
+    ...    IN ZIP
+    ...    ${list_lower_nom_batch}    ${list_nom_batch}    ${list_date_systeme}    ${list_date_recherche_epro}
+    ...    ${list_reinit_base_epro}    ${list_reinit_base_liq}    ${list_reinit_base_rev}    ${list_epro_os01}	${list_epro_os33}    ${list_dump_bdd}
+    ...    mode=LONGEST    fill=${EMPTY}       
+
+        
+        Log    ${lowerNomBatch}-${nomBatch}-${dateSysteme}-${dateRechercheEpro}-${reinitBaseEpro}-${reinitBaseLiq}-${reinitBaseRev}-${eproOs01}-${eproOs33}-${dumpBdd}-${iteration_batch}
+
+        #Création répertoire pour le traitement
+        ${dir_save}    Set Variable    ${REPF}/${iteration_batch}_${nomBatch}
+        Create Directory    ${dir_save}
+
+        #Step 1 - Chargement JDD
+        #------
+
+        #VAR    ${bdd}    bdd_epro  #ca marche pas
+        #Utiliser le variable avec Set Variable au lieux de VAR 
+        ${bdd}  Set Variable  bdd_epro  
+        #Vider la base EPRO
+        IF    ${reinitBaseEpro} == 1
+            Connection To Bdd    ${bdd}    ${env}
+            ${epro_sql_truncate}=    Catenate    TRUNCATE ${${env}}[${bdd}][table_schema].t_denombrement_depots, ${${env}}[${bdd}][table_schema].t_depot, ${${env}}[${bdd}][table_schema].t_evenement, ${${env}}[${bdd}][table_schema].t_tec_collecte,
+            ...    ${${env}}[${bdd}][table_schema].t_calcul_ca, ${${env}}[${bdd}][table_schema].t_histo_ca, ${${env}}[${bdd}][table_schema].t_liste_ito, ${${env}}[${bdd}][table_schema].t_ref_code_ef_fisc,
+            ...    ${${env}}[${bdd}][table_schema].t_ref_nref, ${${env}}[${bdd}][table_schema].t_formulaire_bordereau, ${${env}}[${bdd}][table_schema].t_element_fiscal_bordereau, ${${env}}[${bdd}][table_schema].t_formulaire_propart,
+            ...    ${${env}}[${bdd}][table_schema].t_element_fiscal_propart, ${${env}}[${bdd}][table_schema].t_formulaire, ${${env}}[${bdd}][table_schema].t_section, ${${env}}[${bdd}][table_schema].t_element_fiscal,
+            ...    ${${env}}[${bdd}][table_schema].t_detail_ca CASCADE;
+            ${output} =    DatabaseLibrary.Execute Sql String    ${epro_sql_truncate}
+            Log    ${output}
+            Disconnect From Database 
+        END
+        
+        #Charger JDD EPRO
+        IF    '${eproOs01}' != '${EMPTY}'
+            #transfert JDD sur l'environnement de test
+            Connection SSH    serveur_ftp    ${env}
+            SSHLibrary.Get File    ${serveur_ftp}[jdd_xml_epro]/${eproOs01}    ${serveur_test}[jdd_xml_epro]/${eproOs01}
+            #appel soap
+            @{xml_files_jdd}    OperatingSystem.List Files In Directory    ${serveur_test}[jdd_xml_epro]
+            Log    ${xml_files_jdd}       
+            Appel SOAP    EPRO    OS01    ${serveur_test}[jdd_xml_epro]    ${eproOs01}    ${dir_save}
+        END
+        
+        IF    '${eproOs33}' != '${EMPTY}'
+            #transfert JDD sur l'environnement de test
+            Connection SSH    serveur_ftp    ${env}
+            SSHLibrary.Get File    ${serveur_ftp}[jdd_xml_epro]/${eproOs33}    ${serveur_test}[jdd_xml_epro]/${eproOs33}
+            #appel soap
+            Appel SOAP    EPRO    OS33    ${serveur_test}[jdd_xml_epro]    ${eproOs33}    ${dir_save}
+        END
+      
+        
+        #Step 2 - Paramétrage environnement batch
+        #----------------------------------------
+
+        ${traitement_liquidation}    Set Variable    ['CU1','CU2','CU3','CU3BIS']
+        IF    '${nomBatch}' in ${traitement_liquidation}
+            ${traitement}    Set Variable    liquidation
+            ${serv_execution}    Set Variable    serveur_execution
+            ${bdd_traitement}    Set Variable    bdd_liquidation
+        ELSE
+            ${traitement}    Set Variable    reversement
+            ${serv_execution}    Set Variable    serveur_execution_reversement
+            ${bdd_traitement}    Set Variable    bdd_reversement
+        END        
+
+        #Connexion SSH
+        Connection SSH    ${serv_execution}    ${env}
+        
+        #Vider base liquidation
+        IF    ${reinitBaseLiq} == 1
+            Log    Ré-initialisation de la base 
+            #Vidage base
+            #Connection SSH    ${serveur_execution}    ${env}
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-liquidation/scripts/initdata/initdata   return_stderr=True
+            Log   ${stdout}
+            #Renseigner une première entrée dans la table traitement_batch
+            Connection To Bdd    ${bdd_traitement}    ${env}
+            DatabaseLibrary.Execute Sql String    INSERT INTO mlrliq.traitement_batch VALUES (DEFAULT,'${dateRechercheEpro}','${dateRechercheEpro}','${date_recherche_epro}');
+            Disconnect From Database 
+        END
+
+        #Vider base reversement
+        IF    '${reinitBaseRev}' == '1'
+            Log    Ré-initialisation de la base 
+            #Vidage base
+            #Connection SSH    ${serveur_execution}    ${env}
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-reversement/scripts/initdata   return_stderr=True
+            Log   ${stdout}
+        END
+        
+        #Archivage des fichiers logs OS et bilan
+        #Connection SSH    ${serveur_execution}    ${env}
+        Log    Archivage 
+        ${stdout}    ${stderr}=    Execute Command   sudo su - mlr -c "/bin/bash /app/mlr-batch-${traitement}/scripts/backup/archive_args.sh -l ${${serv_execution}}[bilan] -a ${${serv_execution}}[archive_bilan] -e .txt"    return_stderr=True
+        #${stdout}    ${stderr}=    Execute Command   sudo su - mlr -c "/bin/bash /app/mlr-batch-${traitement}/scripts/backup/archive_args.sh -l ${serveur_execution}[bilan] -a ${serveur_execution}[archive_bilan] -e .log"    return_stderr=True
+        IF    '${traitement}' == 'liquidation'        
+            ${stdout}    ${stderr}=    Execute Command   sudo su - mlr -c "/bin/bash /app/mlr-batch-${traitement}/scripts/backup/archive_args.sh -l ${${serv_execution}}[log_OS]/${lower_nom_batch} -a ${${serv_execution}}[archive_log_OS]/${lower_nom_batch}"    return_stderr=True
+        END
+        #${stdout}    ${stderr}=    Execute Command   sudo su - mlr -c "/bin/bash /app/mlr-batch-${traitement}/scripts/backup/archive_args.sh -l ${serveur_execution}[log_OS]/${lower_nom_batch} -a ${serveur_execution}[archive_log_OS]/${lower_nom_batch} -e .xml"    return_stderr=True
+        IF    '${nomBatch}' == 'CU3'        
+            ${stdout}    ${stderr}=    Execute Command   sudo su - mlr -c "/bin/bash /app/mlr-batch-${traitement}/scripts/backup/archive_args.sh -l ${${serv_execution}}[envoi_ensu] -a ${${serv_execution}}[archive_envoi_ensu]"    return_stderr=True
+        END
+        
+        #Changer date système
+        #Connection SSH    ${serveur_execution}    ${env}
+        IF    '${dateSysteme}' != '${EMPTY}'
+            Log    Changer date système
+            ${stdout}    ${stderr}=    Execute Command    sudo date -s ${dateSysteme}   return_stderr=True
+            Log To Console   ${stdout}
+            Log   ${stdout}
+        END
+        
+        #Lancer batch
+        #Connection SSH    ${serveur_execution}    ${env}
+        Log    Lancer le batch 
+        IF    '${nomBatch}' == 'CU1'
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-liquidation/scripts/batch/traitementbatchliquidation_lancer.sh ${champs_additionnel} --niveau.log\=${niveau_log} --mode.bouchon\=${mode_bouchon} --destinataires.mail.copie\=${destinataires_mail_copie}   return_stderr=True
+        END
+        IF    '${nomBatch}' == 'CU2'
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-liquidation/scripts/batch/traitementbatchliquidationcu2_lancer.sh --niveau.log\=${niveau_log} --destinataires.mail.copie\=${destinataires_mail_copie}   return_stderr=True
+        END
+        IF    '${nomBatch}' == 'CU3'
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-liquidation/scripts/batch/./traitementbatchliquidationcu3_lancer.sh --niveau.log\=${niveau_log}   return_stderr=True
+        END
+        IF    '${nomBatch}' == 'CU3BIS'
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-liquidation/scripts/batch/./traitementbatchliquidationcu3bis_lancer.sh --niveau.log\=${niveau_log} return_stderr=True
+        END
+        IF    '${nomBatch}' == 'CU4'
+            ${stdout}    ${stderr}=    Execute Command    sudo -u mlr /app/mlr-batch-reversement/scripts/batch/traitementbatchreversementcu4_lancer.sh --niveau.log\=${niveau_log}   return_stderr=True
+        END
+        Log   ${stdout}
+        Should Contain    ${stdout}    ${should_contain}    PASS
+        
+        
+        #Step 3 : récupération fichiers et remise en état Paramétrage
+        
+        #Récupération des fichiers d'appel et retour OS
+        IF    '${traitement}' == 'liquidation'
+            @{list_files_OS}=    SSHLibrary.List Files In Directory    ${${serv_execution}}[log_OS]/${lowerNomBatch}
+            FOR    ${file_OS}    IN    @{list_files_OS}
+                SSHLibrary.Get File    ${${serv_execution}}[log_OS]/${lowerNomBatch}/${file_OS}    ${dir_save}/
+            END
+        END
+                
+        #Récupération des fichiers produit pour l'ENSU
+        IF    '${nomBatch}' == 'CU3'
+            @{list_files_OS}=    SSHLibrary.List Files In Directory    ${${serv_execution}}[envoi_ensu]
+            FOR    ${file_OS}    IN    @{list_files_OS}
+                SSHLibrary.Get File    ${${serv_execution}}[envoi_ensu]/${file_OS}    ${dir_save}/
+            END
+        END
+
+        #Récupération des fichiers bilan
+        @{list_files_bilan}=    SSHLibrary.List Files In Directory    ${${serv_execution}}[bilan]
+        ${stdout}    ${stderr}=    Execute Command    sudo chmod -R 755 /app/mlr-batch-reversement/bilans/   return_stderr=True
+        FOR    ${file_bilan}    IN    @{list_files_bilan}
+            SSHLibrary.Get File    ${${serv_execution}}[bilan]/${file_bilan}    ${dir_save}/
+        END
+        
+        #Récupérer les données de la BDD sous forme d'un script sql
+        IF    '${dumpBdd}' != '${EMPTY}'
+            Download Bdd Data    ${dumpBdd}    ${env}    ${dir_save}
+        END
+        
+        #Remettre date système courante
+        IF    '${dateSysteme}' != '${EMPTY}'
+            Log    Changer date système à la date du jour
+            ${stdout}    ${stderr}=    Execute Command    sudo hwclock --hctosys   return_stderr=True
+            Log To Console   ${stdout}
+            Log   ${stdout}
+            ${stdout}=    Execute Command    date
+            Log To Console   ${stdout}
+            Log   ${stdout}
+        END   
+
+        ${iteration_batch}    Evaluate    ${iteration_batch} + 1
+
+    END
+
+    #Récupérer les données de la BDD au format JSON pour comparaison
+    Download Bdd Data Json    bdd_liquidation    ${env}    ${REPF}
+
+    IF    'CU4' in ${list_nom_batch}
+        Log    A METTRE A JOUR
+        #Download Bdd Data Json    bdd_reversement    ${env}    ${REPF}
+    END

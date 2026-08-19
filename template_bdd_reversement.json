@@ -1,0 +1,53 @@
+{
+  "TemplateRev": {
+    "TRAITEMENT_REVERSEMENT": {
+      "table": "traitement_reversement",
+      "type": "dic"
+    },
+    "PERIODE_REVERSEMENT": {
+      "table": "periode_reversement",
+      "type": "dic"
+    },
+    "DEPOT_CONSOMME": {
+      "table": "depot_consomme",
+      "type": "list",
+      "identifiantParent": "id_periode_reversement",
+      "QUANTITE": {
+        "table": "quantite",
+        "type": "list",
+        "identifiantParent": "id_periode_reversement"
+      },
+      "MONTANT": {
+        "table": "montant",
+        "type": "list",
+        "identifiantParent": "id_periode_reversement"
+      }
+    }
+  },
+  "DataToExcludeRev": [
+    "horodatage",
+    "id_depot_consomme",
+    "id_periode_reversement",
+    "id_quantite",
+    "id_montant",
+    "id_fraction",
+    "id_affectataire",
+    "id_a_ffp",
+    "id_formulaire_pe",
+    "id_a_fp",
+    "id_pe",
+    "id_n_pe_groupe",
+    "id_a_ef_fp",
+    "id_element_fiscal",
+    "id_a_fa",
+    "id_departement",
+    "id_region",
+    "id_autre",
+    "id_taux",
+    "id_repartition",
+    "id_a_tc_pe",
+    "id_taric",
+    "id_cana",
+    "id_traitement_reversement"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+    "EPRO27" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.20:8683/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.20:8683/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+        }
+    },
+    "EPRO13" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.20:8684/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.20:8684/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+        }
+    },
+    "EPRO19" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.20:8584/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.20:8584/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+        }
+    },
+    "EPRO30" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.20:8484/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.20:8484/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+        }
+    },
+    "EPRO_RECAP_20" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.16:8183/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZUV3/IntegrationDepotZUSynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.16:8183/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZUV3/IntegrationDepotZUSynchroneInterface"
+        }
+    },
+    "EPRO_RECAP_19" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.16:8283/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZUV3/IntegrationDepotZUSynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.16:8283/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZUV3/IntegrationDepotZUSynchroneInterface"
+        }
+    },
+
+    "OCFI" : {
+    },
+
+    "CPE"  : {
+        "url_cible_parametre" : "/apicourtierpe-web/api",
+        "x_correlation_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "pilot_id" : "1",
+        "x_request_id": "110e8400-e29b-11d4-a716-446655440000",
+        "repertoire_fichiers_json" : "/home/mlr/testdir/ods/jdd/"
+    },
+    "nomenclature"  : {
+        "url_cible_parametre" : "/nomenclaturepe/api",
+        "x_correlation_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "repertoire_fichiers_json" : "/home/mlr/testdir/ods/jdd/"
+    },
+    "manpe_api1"  : {
+        "url_cible_parametre" : "/nomenclaturepe/api/nomenclatures-taric"
+    },
+    "manpe_api2"  : {
+        "url_cible_parametre" : "/nomenclaturepe/api/positions-tarifaires"
+    },
+    "preremplissage"  : {
+        "url_cible_parametre" : "/apipreremplissage/api/pre-remplissage",
+        "x_correlation_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "x_request_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "pilot_id" : "1",
+        "repertoire_fichiers_json" : "/home/mlr/testdir/preremplissage/id_case/"
+    },
+    "masr_rmdpe"  : {
+        "url_cible_parametre" : "/rmdpe-api/api/entetes-recapitulatifs-mensuels",
+        "x_correlation_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "x_request_id" : "110e8400-e29b-11d4-a716-446655440000",
+        "pilot_id" : "2",
+        "repertoire_fichiers_json" : "/home/mlr/testdir/ods/jdd/preremp/"
+    },
+    "masr_rmdpe_api1"  : {
+        "url_cible_parametre" : "/rmdpe-api/api/entetes-recapitulatifs-mensuels"
+    },
+    "masr_rmdpe_api2"  : {
+        "url_cible_parametre" : "/rmdpe-api/api/recapitulatifs-mensuels"
+    }
+}

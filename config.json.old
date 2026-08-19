@@ -1,0 +1,43 @@
+{
+    "MOA" : {
+		"bastion" : {
+			"host" : "10.125.11.179",
+			"user" : "cloudadm",
+			"alias" : "bastion"
+		},
+        "serveur_deploiement" : {
+            "host" : "10.156.80.12",
+			"user" : "admmli",
+			"alias" : "serveur_deploiement",
+			"port" : "9224"
+        },
+        "serveur_ftp" : {
+            "host" : "mlidgsa003.a3025",
+			"user" : "mlr",
+			"alias" : "serveur_ftp",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+        "serveur_execution" : {
+            "host" : "172.18.0.170",
+			"user" : "cloudadm",
+			"alias" : "mlr-01-vm-mapb-liquidation-01-rec",
+			"jumphost_alias" : "bastion"
+        },
+		"bdd_liquidation" : {
+			"ssh_tunnel" : {
+				"port" : "5433",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrliquidation",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "172.14.0.170",
+			"port" : "5432",
+			"ssh_constraint" : "serveur_execution",
+			"table_schema" : "mlrliq"
+		}
+    },
+    "MOE" : {
+    },
+	"cle_ssh" : "/home/squash-agent/.ssh/id_rsa"
+}

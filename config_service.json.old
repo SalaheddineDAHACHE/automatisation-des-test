@@ -1,0 +1,12 @@
+{
+    "EPRO" : {
+		"OS01" : {
+			"soap_url" : "http://10.156.83.20:8684/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+		},
+        "OS33" : {
+            "soap_url" : "http://10.156.83.20:8684/epromas/services/EPROMAS/CONTRAT_EPROMAS_INTEGRATIONZAV3/IntegrationDepotZASynchroneInterface"
+        }
+    },
+    "OCFI" : {
+    }
+}

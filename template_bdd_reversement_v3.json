@@ -1,0 +1,256 @@
+{
+	"TemplateRev" : {
+		"N_CANA" : {
+			"table" : "n_cana",
+			"type" : "list",
+			"N_CANA" : {
+				"table" : "n_cana",
+				"type" : "dic",
+				"identifiantParent" : "code_cana"
+				},
+			"ASSOC_TARIC_CANA_FILIERE": {
+				"table" : "assoc_taric_cana_filiere",
+				"type" : "list",
+				"identifiantParent" : "code_cana",
+				"C_TARIC":{
+					"table": "c_taric",
+					"type" : "list",
+					"identifiantParent":"code_taric",
+					"N_TARIC":{
+						"table": "n_taric",
+						"type" : "dic",
+						"identifiantParent":"code_taric"
+					}
+
+				},
+				"C_FILIERE_CARBURANT":{
+					"table": "c_filiere_carburant",
+					"type" : "list",
+					"identifiantParent":"code_filiere_carburant",
+					"N_FILIERE_CARBURANT" : {
+						"table": "n_filiere_carburant",
+						"type" : "dic",
+						"identifiantParent":"code_filiere_carburant"
+					}
+				}
+			}
+		},
+		
+		"DEPOT_REVERSEMENT":{
+			"table" :"depot_reversement",
+			"type" :"list",
+			"ASSOC_QTTE_MONTANT_DOM_DEPOT":{
+				"table" : "assoc_qtte_montant_dom_depot",
+				"type": "list",
+				"identifiantParent" :"id_depot_reversement",
+				"QTTE_MONTANT_REV_DOM" : {
+					"table" : "qtte_montant_rev_dom",
+					"type"  : "list",
+					"identifiantParent":"id_qtte_montant_rev_dom",
+					"REV_PART_FRAC_TSC" : {
+						"table" : "rev_part_frac_tsc",
+						"type"	: "list",
+						"identifiantParent":"id_rev_part_frac_tsc",
+						"C_DEPARTEMENT" : {
+							"table" : "c_departement",
+							"type"  : "list",
+							"identifiantParent": "code_departement",
+							"N_COEF_REPART_DEPARTEMENTALE_TA_RSA" : {
+								"table" : "n_coef_repart_departementale_ta_rsa",
+								"type"  : "dic",
+								"identifiantParent" : "code_departement"
+							},
+							"N_COEF_REPART_DEPARTEMENTALE_3DS" : {
+								"table" : "n_coef_repart_departementale_3ds",
+								"type"  : "dic",
+								"identifiantParent" : "code_departement"
+							},
+							"N_COEF_REPART_DEPARTEMENTALE_TA_RMI" : {
+								"table" : "n_coef_repart_departementale_ta_rmi",
+								"type"  : "dic",
+								"identifiantParent" : "code_departement"
+							},
+							"N_COEF_REPART_DEPARTEMENTALE_TB_LRL" : {
+								"table" : "n_coef_repart_departementale_tb_lrl",
+								"type"  : "dic",
+								"identifiantParent" : "code_departement"
+							},
+							
+							"N_DEPARTEMENT" : {
+								"table" : "n_departement",
+								"type"  : "dic",
+								"identifiantParent" : "code_departement"
+							},
+							"ASSOC_REGION_DEPARTEMENT" : {
+								"table" : "assoc_region_departement",
+								"type"  : "list",
+								"identifiantParent" : "code_departement",
+								"C_REGION":{
+									"table" : "c_region",
+									"type" : "list",
+									"identifiantParent" : "code_departement",
+									"N_COEF_REPART_CONSO_REGIONALE_TI_TG_TS" : {
+										"table" : "n_coef_repart_conso_regionale_ti_tg_ts",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_COEF_REPART_FRAC_TE" : {
+										"table" : "n_coef_repart_frac_te",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_COEF_REPART_REGIONALE_3DS" : {
+										"table" : "n_coef_repart_regionale_3ds",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_COEF_REPART_REGIONALE_CONSO_FILIERE_CARBURANT" : {
+										"table" : "n_coef_repart_regionale_conso_filiere_carburant",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_COEF_REPART_REGIONALE_TE" : {
+										"table" : "n_coef_repart_regionale_te",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_MOD_REGIONALE_TICPE" : {
+										"table" : "n_mod_regionale_ticpe",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"N_REGION" : {
+										"table" : "n_region",
+										"type"  : "dic",
+										"identifiantParent"  :  "code_region"
+									},
+									"REV_PART_FRAC_REGIONALE_TG" : {
+										"table" : "rev_part_frac_regionale_tg",
+										"type"  : "list",
+										"identifiantParent" : "code_region",
+										"VOL_NAT_CARBURANT_TICPE":{
+											"table" : "vol_nat_carburant_ticpe",
+											"type" : "list",
+											"identifiantParent" : "id_vol_nat_carburant_ticpe",
+											"QTTE_TAXABLE_REVERSEMENT_SG" : {
+												"table" : "qtte_taxable_reversement_sg",
+												"type" : "list",
+												"identifiantParent" : "id_vol_nat_carburant_ticp",
+												"ASSOC_QTTE_SG_DEPOT": {
+													"table" : "assoc_qtte_sg_depot",
+													"type" : "dic",
+													"identifiantParent" : "id_qtte_taxable_reversement_sg"
+												}
+
+											},
+											"REV_PART_FRAC_REGIONALE_TI" :{
+												"table" : "rev_part_frac_regionale_ti",
+												"type"  : "dic",
+												"identifiantParent": "id_vol_nat_carburant_ticpe"
+											},
+											"REV_PART_FRAC_REGIONALE_CEA" : {
+												"table" : "rev_part_frac_regionale_cea",
+												"type"  : "dic",
+												"identifiantParent": "id_vol_nat_carburant_ticpe"
+											},
+											"REV_PART_FRAC_REGIONALE_TS" :  {
+												"table" : "rev_part_frac_regionale_ts",
+												"type"  : "dic",
+												"identifiantParent": "id_vol_nat_carburant_ticpe"
+											}
+
+										}
+									}
+								}
+							},
+						"REV_PART_FRAC_TB_DPT" : {
+							"table" : "rev_part_frac_tb_dpt",
+							"type"  : "list",
+							"identifiantParent" : "code_departement"
+						}
+						}
+					}
+
+				}
+			}
+
+
+		},
+		"N_DESTINATAIRE_COURRIEL":{
+			"table" :"n_destinataire_courriel",
+			"type" :"dic"
+		},
+		"N_PART_FRAC_CEA":{
+			"table" :"n_part_frac_cea",
+			"type" :"dic"
+		},
+		"N_PART_FRAC_DEPARTEMENTALE_3DS":{
+			"table" :"n_part_frac_departementale_3ds",
+			"type" :"dic"
+		},
+		"N_PART_FRAC_REGIONALE_3DS":{
+			"table" :"n_part_frac_regionale_3ds",
+			"type" :"dic"
+		},
+		"N_PART_FRAC_REGIONALE_TI_TG_TS_TE_TB":{
+			"table" :"n_part_frac_regionale_ti_tg_ts_te_tb",
+			"type" :"dic"
+			
+		},
+		"N_PART_FRAC_TA_RSA_RMI_MAYOTTE":{
+			"table" :"n_part_frac_ta_rsa_rmi_mayotte",
+			"type" :"dic"
+		},
+		"REV_PART_FRAC_REGIONALE":{
+			"table" :"rev_part_frac_regionale",
+			"type" :"list"
+		},
+		"TRAITEMENT_REVSRSEMENT":{
+			"table" :"traitement_reversement",
+			"type" :"dic"
+		}
+
+	},
+	"DataToExcludeRev" : [
+		"horodatage",
+		"id_n_cana",
+		"id_assoc_taric_cana_filiere",
+		"id_n_filiere_carburant",
+		"id_n_taric",
+		"id_n_coef_repart_departementale_ta_rsa",
+		"id_n_coef_repart_departementale_3ds",
+		"id_n_coef_repart_departementale_ta_rmi",
+		"id_depot_reversement",
+		"id_assoc_qtte_montant_dom_depot",
+		"id_n_coef_repart_departementale_tb_lrl",
+		"id_assoc_region_departement",
+		"id_n_departement",
+		"id_qtte_montant_rev_dom",
+		"id_n_destinataire_courriel",
+		"id_n_part_frac_cea",
+		"id_n_part_frac_departementale_3ds",
+		"id_n_part_frac_regionale_3ds",
+		"id_n_part_frac_regionale_ti_tg_ts_te_tb",
+		"id_n_part_frac_ta_rsa_rmi_mayotte",
+		"id_traitement_reversement",
+		"id_n_coef_repart_conso_regionale",
+		"id_rev_part_frac_tsc",
+		"id_n_coef_repart_frac_te",
+		"id_n_coef_repart_regionale_3ds",
+		"id_n_coef_repart_regionale_conso_filiere_carburant",
+		"id_n_coef_repart_regionale_te",
+		"id_n_mod_regionale_ticpe",
+		"id_n_region",
+		"id_assoc_qtte_sg_depot",
+		"id_rev_part_frac_tb_dpt",
+		"id_vol_nat_carburant_ticpe",
+		"id_rev_part_frac_regionale_te",
+		"id_rev_part_frac_regionale_tg",
+		"id_rev_part_frac_regionale_ti",
+		"id_rev_part_frac_tb_reg",
+		"id_rev_part_frac_regionale_cea",
+		"id_rev_part_frac_regionale_ts"
+	]
+}
+
+

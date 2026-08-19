@@ -1,0 +1,247 @@
+{
+    "REV_TOUT": {
+      "PeriodeReversement": {
+        "table": "periode_reversement",
+        "type": "list",  
+        "DepotConsomme": {
+          "table": "depot_consomme",
+          "type": "list",
+          "identifiantParent": "id_periode_reversement"
+        },
+        "Quantite": {
+          "table": "quantite",
+          "type": "list",
+          "identifiantParent": "id_periode_reversement",
+          "Fraction": {
+            "table": "n_fraction",
+            "type": "dic",
+            "identifiantParent": "id_fraction",
+            "RegroupementFraction": {
+              "table": "n_fraction",
+              "type": "dic",
+              "identifiantParent": "id_fraction_regroupement"
+            },
+  
+            "AffectatairesAutorises": {
+              "table": "a_fraction_affectataire",
+              "type": "list",
+              "identifiantParent": "id_fraction",
+  
+              "Affectataire": {
+                "table": "n_affectataire",
+                "type": "dic",
+                "identifiantParent": "id_affectataire",
+  
+                "Region": { 
+                    "table": "n_region", 
+                    "type": "dic", 
+                    "identifiantParent": "id_region" 
+                    },
+                "Departement": { 
+                    "table": "n_departement", 
+                    "type": "dic", 
+                    "identifiantParent": "id_departement" 
+                    },
+                "Autre": { 
+                    "table": "n_autre", 
+                    "type": "dic", 
+                    "identifiantParent": "id_autre" 
+                    }
+              }
+            },
+  
+            "ProduitsEnergetiquesAutorises": {
+              "table": "a_fraction_produit_energetique",
+              "type": "list",
+              "identifiantParent": "id_fraction",
+  
+              "ProduitEnergetique": {
+                "table": "n_produit_energetique",
+                "type": "dic",
+                "identifiantParent": "id_pe",
+  
+                "PEParent": { 
+                    "table": "n_produit_energetique", 
+                    "type": "dic", 
+                    "identifiantParent": "id_n_pe" 
+                    },
+  
+                "TaricCana": {
+                  "table": "a_taric_cana_pe",
+                  "type": "list",
+                  "identifiantParent": "id_pe",
+  
+                  "Taric": { 
+                      "table": "n_taric", 
+                      "type": "dic", 
+                      "identifiantParent": "id_taric" 
+                      },
+                  "Cana":  { 
+                      "table": "n_cana",  
+                      "type": "dic", 
+                      "identifiantParent": "id_cana" 
+                      }
+                }
+              }
+            },
+  
+            "Formulaires": {
+              "table": "a_fraction_formulaire_pe",
+              "type": "list",
+              "identifiantParent": "id_fraction",
+  
+              "FormulairePE": {
+                "table": "n_formulaire_pe",
+                "type": "dic",
+                "identifiantParent": "id_formulaire_pe",
+  
+                "ElementsFiscauxUtiles": {
+                  "table": "a_element_fiscal_formulaire_pe",
+                  "type": "list",
+                  "identifiantParent": "id_formulaire_pe",
+  
+                  "ElementFiscalUtile": {
+                    "table": "n_element_fiscal_utile",
+                    "type": "dic",
+                    "identifiantParent": "id_element_fiscal"
+                  }
+                }
+              }
+            }
+          },
+  
+          "Affectataire": {
+            "table": "n_affectataire",
+            "type": "dic",
+            "identifiantParent": "id_affectataire",
+  
+            "Region":     { "table": "n_region",     "type": "dic", "identifiantParent": "id_region" },
+            "Departement":{ "table": "n_departement","type": "dic", "identifiantParent": "id_departement" },
+            "Autre":      { "table": "n_autre",      "type": "dic", "identifiantParent": "id_autre" }
+          },
+  
+          "ProduitEnergetique": {
+            "table": "n_produit_energetique",
+            "type": "dic",
+            "identifiantParent": "id_pe",
+  
+            "PEParent": { 
+                "table": "n_produit_energetique", 
+                "type": "dic", 
+                "identifiantParent": "id_n_pe" 
+                },
+  
+            "TaricCana": {
+              "table": "a_taric_cana_pe",
+              "type": "list",
+              "identifiantParent": "id_pe",
+  
+              "Taric": { 
+                  "table": "n_taric", 
+                  "type": "dic", 
+                  "identifiantParent": "id_taric" 
+                  },
+              "Cana":  { 
+                  "table": "n_cana",  
+                  "type": "dic", 
+                  "identifiantParent": "id_cana" 
+                  }
+            }
+          },
+  
+          "ReglesCalcul": {
+            "Taux": {
+              "table": "n_taux",
+              "type": "list",
+              "identifiantParent": "id_fraction,id_affectataire,id_pe"
+            },
+            "Repartition": {
+              "table": "n_repartition",
+              "type": "list",
+              "identifiantParent": "id_fraction,id_affectataire,id_pe"
+            }
+          }
+        },
+  
+        "Montant": {
+          "table": "montant",
+          "type": "list",
+          "identifiantParent": "id_periode_reversement",
+  
+          "Fraction": {
+            "table": "n_fraction",
+            "type": "dic",
+            "identifiantParent": "id_fraction"
+          },
+  
+          "Affectataire": {
+            "table": "n_affectataire",
+            "type": "dic",
+            "identifiantParent": "id_affectataire",
+  
+            "Region":     { 
+                "table": "n_region",     
+                "type": "dic", 
+                "identifiantParent": "id_region" 
+                },
+            "Departement":{ 
+                "table": "n_departement",
+                "type": "dic", 
+                "identifiantParent": "id_departement" 
+                },
+            "Autre":{ 
+                "table": "n_autre",      
+                "type": "dic", 
+                "identifiantParent": "id_autre" 
+                }
+          },
+  
+          "ProduitEnergetique": {
+            "table": "n_produit_energetique",
+            "type": "dic",
+            "identifiantParent": "id_pe",
+  
+            "PEParent": { 
+                "table": "n_produit_energetique", 
+                "type": "dic", 
+                "identifiantParent": "id_n_pe" 
+                },
+  
+            "TaricCana": {
+              "table": "a_taric_cana_pe",
+              "type": "list",
+              "identifiantParent": "id_pe",
+  
+              "Taric": { 
+                  "table": "n_taric", 
+                  "type": "dic", 
+                  "identifiantParent": "id_taric" 
+                  },
+              "Cana":{ 
+                  "table": "n_cana",  
+                  "type": "dic", 
+                  "identifiantParent": "id_cana" 
+                  }
+            }
+          },
+          "ReglesCalcul": {
+            "Taux": {
+              "table": "n_taux",
+              "type": "list",
+              "identifiantParent": "id_fraction,id_affectataire,id_pe"
+            },
+            "Repartition": {
+              "table": "n_repartition",
+              "type": "list",
+              "identifiantParent": "id_fraction,id_affectataire,id_pe"
+            }
+          }
+        }
+      },
+      "TraitementReversement": {
+        "table": "traitement_reversement",
+        "type": "list"
+      }
+    }
+  }
+  

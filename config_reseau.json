@@ -1,0 +1,558 @@
+{
+    "MOE" : {
+		"bastion" : {
+			"host" : "10.125.10.199",
+			"user" : "cloudadm",
+			"alias" : "bastion"
+		},
+		"bastion_zu" : {
+			"host" : "10.125.7.133",
+			"user" : "cloudadm",
+			"alias" : "bastion_zu"
+		},
+		"bastion_cpe" : {
+			"host" : "10.125.7.201",
+			"user" : "cloudadm",
+			"alias" : "bastion_cpe"
+		},
+        "serveur_deploiement" : {
+            "host" : "10.156.80.12",
+			"user" : "admmli",
+			"alias" : "serveur_deploiement",
+			"port" : "9224"
+        },
+        "serveur_ftp" : {
+            "host" : "mlidgsa003.a3025",
+			"user" : "mlr",
+			"alias" : "serveur_ftp",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+        "serveur_execution" : {
+            "host" : "mlr-01-vm-mapb-liquidation-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution",
+			"jumphost_alias" : "bastion"
+        },
+        "serveur_execution_reversement" : {
+            "host" : "mlr-01-vm-mapb-reversement-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_reversement",
+			"jumphost_alias" : "bastion"
+        },
+		"serveur_execution_bdd" : {
+            "host" : "mlr-01-vm-bdd-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_bdd"
+		},
+		"serveur_execution_nomenclature" : {
+            "host" : "mlr-01-vm-api-nomenclature-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_nomenclature",
+			"jumphost_alias" : "bastion_zu"
+        },
+		"serveur_execution_preremplissage" : {
+            "host" : "mlr-01-vm-api-preremplissage-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_preremplissage",
+			"jumphost_alias" : "bastion_zu"
+        },
+		"serveur_execution_cpe_mas_1" : {
+            "host" : "czp-01-vm-mas-01-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_cpe_mas_1",
+			"jumphost_alias" : "bastion_cpe"
+        },
+		"serveur_execution_cpe_mas_2" : {
+            "host" : "czp-01-vm-mas-02-dev",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_cpe_mas_2",
+			"jumphost_alias" : "bastion_cpe"
+        },
+        "serveur_execution_epro" : {
+            "host" : "172.26.209.1",
+			"user" : "admmli",
+			"alias" : "serveur_execution_epro",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"bdd_liquidation" : {
+			"ssh_tunnel" : {
+				"port" : "5437",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrliquidation",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-dev-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrliq"
+		},
+		"bdd_reversement" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrreversement",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-dev-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrrev"
+		},
+		"bdd_nomenclature" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "nomenclature",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-nomenclature-01-dev-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_nomenclature",
+			"table_schema" : "mlrnom"
+		},
+		"bdd_preremplissage" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "preremplissage",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-preremplissage-01-dev-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_preremplissage",
+			"table_schema" : "mlrpreremp"
+		},
+		"bdd_epro27" : {
+			"ssh_tunnel" : {
+				"port" : "5455",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro27"
+		},
+		"bdd_epro19" : {
+			"ssh_tunnel" : {
+				"port" : "5455",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro19"
+		},
+		"bdd_epro30" : {
+			"ssh_tunnel" : {
+				"port" : "5445",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro30"
+		},
+		"bdd_epro_recap_19" : {
+			"ssh_tunnel" : {
+				"port" : "5475",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro19"
+		},
+		"bdd_epro_recap_20" : {
+			"ssh_tunnel" : {
+				"port" : "5745",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro20"
+		}
+    },
+	"MOA" : {
+		"bastion" : {
+			"host" : "10.125.11.179",
+			"user" : "cloudadm",
+			"alias" : "bastion"
+		},
+		"bastion_zu" : {
+			"host" : "10.125.7.133",
+			"user" : "cloudadm",
+			"alias" : "bastion_zu"
+		},
+	    "bastion_cpe" : {
+			"host" : "10.125.10.243",
+			"user" : "cloudadm",
+			"alias" : "bastion_cpe"
+		},
+        "serveur_deploiement" : {
+            "host" : "10.156.80.12",
+			"user" : "admmli",
+			"alias" : "serveur_deploiement",
+			"port" : "9224"
+        },
+        "serveur_ftp" : {
+            "host" : "mlidgsa003.a3025",
+			"user" : "mlr",
+			"alias" : "serveur_ftp",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_cpe_mas_1" : {
+            "host" : "czp-01-vm-mas-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_cpe_mas_1",
+			"jumphost_alias" : "bastion_cpe"
+        },
+		"serveur_execution_cpe_mas_2" : {
+            "host" : "czp-01-vm-mas-02-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_cpe_mas_2",
+			"jumphost_alias" : "bastion_cpe"
+        },
+        "serveur_execution" : {
+            "host" : "mlr-01-vm-mapb-liquidation-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution",
+			"jumphost_alias" : "bastion"
+        },
+		"serveur_execution_nomenclature" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "2233",
+			"alias" : "serveur_execution_nomenclature",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"bdd_nomenclature_manpe" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "nomenclature",
+			"user" : "admmlr",
+			"password" : "password",
+			"host" : "mpe-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_nomenclature",
+			"table_schema" : "mlrnom"
+		},
+		"serveur_execution_nomenclature_bdd" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "2244",
+			"alias" : "serveur_execution_nomenclature_bdd",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_nomenclature_manpe" : {
+			"host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "6533",
+			"alias" : "serveur_execution_nomenclature_manpe",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_nomenclature_manpe_admin" : {
+			"host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "6555",
+			"alias" : "serveur_execution_nomenclature_manpe_admin",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_nomenclature_manpe_bdd" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "6544",
+			"alias" : "serveur_execution_nomenclature_manpe_bdd",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_preremplissage" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "2277",
+			"alias" : "serveur_execution_preremplissage",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_masr_rmdpe" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "3377",
+			"alias" : "serveur_execution_masr_rmdpe",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_mapr_rmdpe" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "4477",
+			"alias" : "serveur_execution_mapr_rmdpe",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"serveur_execution_preremplissage_bdd" : {
+            "host" : "127.0.0.1",
+			"user" : "cloudadm",
+			"port" : "2266",
+			"alias" : "serveur_execution_preremplissage_bdd",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+        "serveur_execution_reversement" : {
+            "host" : "mlr-01-vm-mapb-reversement-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_reversement",
+			"jumphost_alias" : "bastion"
+        },
+		"serveur_execution_bdd" : {
+            "host" : "mlr-01-vm-bdd-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_bdd",
+			"jumphost_alias" : "bastion"
+		},
+        "serveur_execution_epro" : {
+            "host" : "172.26.209.1",
+			"user" : "admmli",
+			"alias" : "serveur_execution_epro",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"bdd_liquidation" : {
+			"ssh_tunnel" : {
+				"port" : "5433",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrliquidation",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrliq"
+		},
+		"bdd_reversement" : {
+			"ssh_tunnel" : {
+				"port" : "5433",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrreversement",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrrev"
+		},
+		"bdd_nomenclature" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "nomenclature",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-nomenclature-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_nomenclature",
+			"table_schema" : "mlrnom"
+		},
+		"bdd_preremplissage" : {
+			"ssh_tunnel" : {
+				"port" : "5438",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "preremplissage",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_preremplissage",
+			"table_schema" : "mlrpreremp"
+		},
+		"bdd_epro13" : {
+			"ssh_tunnel" : {
+				"port" : "5444",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro13"
+		},
+		"bdd_epro30" : {
+			"ssh_tunnel" : {
+				"port" : "5445",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro30"
+		},
+		"bdd_epro_recap_19" : {
+			"ssh_tunnel" : {
+				"port" : "5475",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro19"
+		},
+		"bdd_epro_recap_20" : {
+			"ssh_tunnel" : {
+				"port" : "5745",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro20"
+		}
+		
+    },
+	"TNR" : {
+		"bastion" : {
+			"host" : "10.125.45.210",
+			"user" : "cloudadm",
+			"alias" : "bastion"
+		},
+        "serveur_deploiement" : {
+            "host" : "10.156.80.12",
+			"user" : "admmli",
+			"alias" : "serveur_deploiement",
+			"port" : "9224"
+        },
+        "serveur_ftp" : {
+            "host" : "mlidgsa003.a3025",
+			"user" : "mlr",
+			"alias" : "serveur_ftp",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+        "serveur_execution" : {
+            "host" : "mlr-01-vm-mapb-liquidation-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution",
+			"jumphost_alias" : "bastion"
+        },
+        "serveur_execution_reversement" : {
+            "host" : "mlr-01-vm-mapb-reversement-01-rec",
+			"user" : "cloudadm",
+			"alias" : "serveur_execution_reversement",
+			"jumphost_alias" : "bastion"
+        },
+        "serveur_execution_epro" : {
+            "host" : "172.26.209.1",
+			"user" : "admmli",
+			"alias" : "serveur_execution_epro",
+			"jumphost_alias" : "serveur_deploiement"
+        },
+		"bdd_liquidation" : {
+			"ssh_tunnel" : {
+				"port" : "5433",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrliquidation",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrliq"
+		},
+		"bdd_reversement" : {
+			"ssh_tunnel" : {
+				"port" : "5433",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "mlrreversement",
+			"user" : "admmlr",
+			"password" : "admmlr_lic",
+			"host" : "mlr-01-vm-bdd-01-rec-data",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution",
+			"table_schema" : "mlrrev"
+		},
+		"bdd_epro13" : {
+			"ssh_tunnel" : {
+				"port" : "5444",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro13"
+		},
+		"bdd_epro30" : {
+			"ssh_tunnel" : {
+				"port" : "5445",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.184.102",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro30"
+		},
+		"bdd_epro_recap_19" : {
+			"ssh_tunnel" : {
+				"port" : "5475",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro19"
+		},
+		"bdd_epro_recap_20" : {
+			"ssh_tunnel" : {
+				"port" : "5745",
+				"bind" : "127.0.0.1"
+			},
+			"name" : "epro",
+			"user" : "postgres",
+			"password" : "postgres",
+			"host" : "172.24.180.10",
+			"port" : "5432",
+			"ssh_contraint" : "serveur_execution_epro",
+			"table_schema" : "epro20"
+		}
+    },
+    
+	"cle_ssh" : "/home/squash-agent/.ssh/id_rsa"
+}
